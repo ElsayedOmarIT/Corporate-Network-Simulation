@@ -1,0 +1,42 @@
+id,source,destination,protocol,port,expected,observed_policy,pass,reason
+NET-01,HR-01,HR-02,icmp,,allow,allow,True,Same VLAN; routed ACL is not traversed
+NET-02,HR-01,GW-10,icmp,,allow,allow,True,Request permitted to router; router-generated reply
+NET-03,FIN-01,FIN-02,icmp,,allow,allow,True,Same VLAN; routed ACL is not traversed
+NET-04,FIN-01,GW-20,icmp,,allow,allow,True,Request permitted to router; router-generated reply
+NET-05,IT-01,IT-02,icmp,,allow,allow,True,Same VLAN; routed ACL is not traversed
+NET-06,IT-01,GW-30,icmp,,allow,allow,True,Request permitted to router; router-generated reply
+NET-07,GUEST-01,GUEST-02,icmp,,allow,allow,True,Same VLAN; routed ACL is not traversed
+NET-08,GUEST-01,GW-40,icmp,,allow,allow,True,Request permitted to router; router-generated reply
+NET-09,HR-01,APP-01,tcp,80,allow,allow,True,Request and return path permitted
+NET-10,HR-01,APP-01,tcp,443,allow,allow,True,Request and return path permitted
+NET-11,HR-01,APP-01,icmp,,allow,allow,True,Request and return path permitted
+NET-12,HR-01,APP-01,tcp,22,deny,deny,True,Ingress ACL on VLAN 10 denied request
+NET-13,FIN-01,APP-01,tcp,80,allow,allow,True,Request and return path permitted
+NET-14,FIN-01,APP-01,tcp,443,allow,allow,True,Request and return path permitted
+NET-15,FIN-01,APP-01,icmp,,allow,allow,True,Request and return path permitted
+NET-16,FIN-01,APP-01,tcp,22,deny,deny,True,Ingress ACL on VLAN 20 denied request
+NET-17,IT-01,APP-01,tcp,80,allow,allow,True,Request and return path permitted
+NET-18,IT-01,APP-01,tcp,443,allow,allow,True,Request and return path permitted
+NET-19,IT-01,APP-01,icmp,,allow,allow,True,Request and return path permitted
+NET-20,IT-01,APP-01,tcp,22,deny,deny,True,Ingress ACL on VLAN 30 denied request
+NET-21,HR-01,FIN-01,icmp,,deny,deny,True,Ingress ACL on VLAN 10 denied request
+NET-22,FIN-01,HR-01,icmp,,deny,deny,True,Ingress ACL on VLAN 20 denied request
+NET-23,HR-02,SW1,icmp,,deny,deny,True,Ingress ACL on VLAN 10 denied request
+NET-24,FIN-02,SW2,icmp,,deny,deny,True,Ingress ACL on VLAN 20 denied request
+NET-25,IT-01,HR-01,icmp,,deny,deny,True,Ingress ACL on VLAN 30 denied request
+NET-26,IT-01,FIN-01,icmp,,deny,deny,True,Ingress ACL on VLAN 30 denied request
+NET-27,GUEST-01,HR-01,icmp,,deny,deny,True,Ingress ACL on VLAN 40 denied request
+NET-28,GUEST-01,FIN-01,icmp,,deny,deny,True,Ingress ACL on VLAN 40 denied request
+NET-29,GUEST-01,IT-01,icmp,,deny,deny,True,Ingress ACL on VLAN 40 denied request
+NET-30,GUEST-01,APP-01,icmp,,deny,deny,True,Ingress ACL on VLAN 40 denied request
+NET-31,GUEST-01,SW1,icmp,,deny,deny,True,Ingress ACL on VLAN 40 denied request
+NET-32,APP-01,HR-01,icmp,,deny,deny,True,Ingress ACL on VLAN 50 denied request
+NET-33,SW1,IT-01,icmp,,deny,deny,True,Ingress ACL on VLAN 99 denied request
+NET-34,GUEST-01,APP-01,tcp,80,deny,deny,True,Ingress ACL on VLAN 40 denied request
+NET-35,IT-01,SW1,icmp,,allow,allow,True,Request and return path permitted
+NET-36,IT-02,SW2,icmp,,allow,allow,True,Request and return path permitted
+NET-37,IT-01,SW1,tcp,22,deny,deny,True,Ingress ACL on VLAN 30 denied request
+NET-38,APP-01,GW-50,icmp,,allow,allow,True,Request permitted to router; router-generated reply
+NET-39,SW1,SW2,icmp,,allow,allow,True,Same VLAN; routed ACL is not traversed
+NET-40,SW1,GW-99,icmp,,allow,allow,True,Request permitted to router; router-generated reply
+NET-41,GUEST-01,203.0.113.80,tcp,443,deny,deny,True,No connected destination or default route

@@ -1,0 +1,31 @@
+{
+  "router": {"name": "R1", "model": "Cisco 2911", "trunk": "GigabitEthernet0/0"},
+  "switches": [
+    {"name": "SW1", "model": "Cisco 2960-24TT", "management_ip": "10.40.99.2", "trunks": ["GigabitEthernet0/1", "GigabitEthernet0/2"]},
+    {"name": "SW2", "model": "Cisco 2960-24TT", "management_ip": "10.40.99.3", "trunks": ["GigabitEthernet0/1"]}
+  ],
+  "native_vlan": 999,
+  "vlans": [
+    {"id": 10, "name": "HR", "subnet": "10.40.10.0/27", "gateway": "10.40.10.1", "dhcp": true, "acl": "HR-IN"},
+    {"id": 20, "name": "FINANCE", "subnet": "10.40.20.0/27", "gateway": "10.40.20.1", "dhcp": true, "acl": "FINANCE-IN"},
+    {"id": 30, "name": "IT", "subnet": "10.40.30.0/27", "gateway": "10.40.30.1", "dhcp": true, "acl": "IT-IN"},
+    {"id": 40, "name": "GUEST", "subnet": "10.40.40.0/26", "gateway": "10.40.40.1", "dhcp": true, "acl": "GUEST-IN"},
+    {"id": 50, "name": "SERVERS", "subnet": "10.40.50.0/28", "gateway": "10.40.50.1", "dhcp": false, "acl": "SERVERS-IN"},
+    {"id": 99, "name": "MANAGEMENT", "subnet": "10.40.99.0/28", "gateway": "10.40.99.1", "dhcp": false, "acl": "MANAGEMENT-IN"}
+  ],
+  "trunks": [
+    {"a": "R1", "a_port": "GigabitEthernet0/0", "b": "SW1", "b_port": "GigabitEthernet0/1"},
+    {"a": "SW1", "a_port": "GigabitEthernet0/2", "b": "SW2", "b_port": "GigabitEthernet0/1"}
+  ],
+  "hosts": [
+    {"name": "HR-01", "switch": "SW1", "port": "FastEthernet0/1", "vlan": 10, "ip": "10.40.10.10", "method": "DHCP"},
+    {"name": "HR-02", "switch": "SW1", "port": "FastEthernet0/2", "vlan": 10, "ip": "10.40.10.11", "method": "DHCP"},
+    {"name": "FIN-01", "switch": "SW1", "port": "FastEthernet0/3", "vlan": 20, "ip": "10.40.20.10", "method": "DHCP"},
+    {"name": "FIN-02", "switch": "SW1", "port": "FastEthernet0/4", "vlan": 20, "ip": "10.40.20.11", "method": "DHCP"},
+    {"name": "APP-01", "switch": "SW1", "port": "FastEthernet0/5", "vlan": 50, "ip": "10.40.50.10", "method": "Static"},
+    {"name": "IT-01", "switch": "SW2", "port": "FastEthernet0/1", "vlan": 30, "ip": "10.40.30.10", "method": "DHCP"},
+    {"name": "IT-02", "switch": "SW2", "port": "FastEthernet0/2", "vlan": 30, "ip": "10.40.30.11", "method": "DHCP"},
+    {"name": "GUEST-01", "switch": "SW2", "port": "FastEthernet0/3", "vlan": 40, "ip": "10.40.40.10", "method": "DHCP"},
+    {"name": "GUEST-02", "switch": "SW2", "port": "FastEthernet0/4", "vlan": 40, "ip": "10.40.40.11", "method": "DHCP"}
+  ]
+}

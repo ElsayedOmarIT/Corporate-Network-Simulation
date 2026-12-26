@@ -1,0 +1,330 @@
+[
+  {
+    "id": "NET-01",
+    "source": "HR-01",
+    "destination": "HR-02",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-02",
+    "source": "HR-01",
+    "destination": "GW-10",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-03",
+    "source": "FIN-01",
+    "destination": "FIN-02",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-04",
+    "source": "FIN-01",
+    "destination": "GW-20",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-05",
+    "source": "IT-01",
+    "destination": "IT-02",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-06",
+    "source": "IT-01",
+    "destination": "GW-30",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-07",
+    "source": "GUEST-01",
+    "destination": "GUEST-02",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-08",
+    "source": "GUEST-01",
+    "destination": "GW-40",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-09",
+    "source": "HR-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 80,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-10",
+    "source": "HR-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 443,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-11",
+    "source": "HR-01",
+    "destination": "APP-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-12",
+    "source": "HR-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 22,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-13",
+    "source": "FIN-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 80,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-14",
+    "source": "FIN-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 443,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-15",
+    "source": "FIN-01",
+    "destination": "APP-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-16",
+    "source": "FIN-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 22,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-17",
+    "source": "IT-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 80,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-18",
+    "source": "IT-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 443,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-19",
+    "source": "IT-01",
+    "destination": "APP-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-20",
+    "source": "IT-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 22,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-21",
+    "source": "HR-01",
+    "destination": "FIN-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-22",
+    "source": "FIN-01",
+    "destination": "HR-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-23",
+    "source": "HR-02",
+    "destination": "SW1",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-24",
+    "source": "FIN-02",
+    "destination": "SW2",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-25",
+    "source": "IT-01",
+    "destination": "HR-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-26",
+    "source": "IT-01",
+    "destination": "FIN-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-27",
+    "source": "GUEST-01",
+    "destination": "HR-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-28",
+    "source": "GUEST-01",
+    "destination": "FIN-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-29",
+    "source": "GUEST-01",
+    "destination": "IT-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-30",
+    "source": "GUEST-01",
+    "destination": "APP-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-31",
+    "source": "GUEST-01",
+    "destination": "SW1",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-32",
+    "source": "APP-01",
+    "destination": "HR-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-33",
+    "source": "SW1",
+    "destination": "IT-01",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-34",
+    "source": "GUEST-01",
+    "destination": "APP-01",
+    "protocol": "tcp",
+    "port": 80,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-35",
+    "source": "IT-01",
+    "destination": "SW1",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-36",
+    "source": "IT-02",
+    "destination": "SW2",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-37",
+    "source": "IT-01",
+    "destination": "SW1",
+    "protocol": "tcp",
+    "port": 22,
+    "expected": "deny"
+  },
+  {
+    "id": "NET-38",
+    "source": "APP-01",
+    "destination": "GW-50",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-39",
+    "source": "SW1",
+    "destination": "SW2",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-40",
+    "source": "SW1",
+    "destination": "GW-99",
+    "protocol": "icmp",
+    "port": null,
+    "expected": "allow"
+  },
+  {
+    "id": "NET-41",
+    "source": "GUEST-01",
+    "destination": "203.0.113.80",
+    "protocol": "tcp",
+    "port": 443,
+    "expected": "deny"
+  }
+]

@@ -1,0 +1,24 @@
+digraph network {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.42, ranksep=0.85, fontname="Helvetica", fontsize=21, label="Corporate network | 802.1Q topology", labelloc=t, splines=polyline];
+  node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=11 color="#52718c" fillcolor="#e9f1f7" margin="0.2,0.13"];
+  edge [color="#516c80" fontname="Helvetica" fontsize=10 arrowsize=0.65 dir=none];
+  R1 [label="R1\nCisco 2911\nInter-VLAN routing + DHCP + ACLs", fillcolor="#cfdfeb"];
+  SW1 [label="SW1 | Cisco 2960-24TT\nManagement 10.40.99.2", fillcolor="#dcebf4"];
+  SW2 [label="SW2 | Cisco 2960-24TT\nManagement 10.40.99.3", fillcolor="#dcebf4"];
+  {rank=same;SW1;SW2;}
+  R1 -> SW1 [label="Gi0/0 ↔ Gi0/1\n802.1Q trunk"];
+  SW1 -> SW2 [label="Gi0/2 ↔ Gi0/1 | trunk", constraint=false, minlen=3];
+  subgraph cluster_hr {label="VLAN 10 | HR\n10.40.10.0/27";style="rounded";labelloc=b;fontsize=12;color="#81a8b9";HR1 [label="HR-01\nDHCP"];HR2 [label="HR-02\nDHCP"];}
+  subgraph cluster_fin {label="VLAN 20 | Finance\n10.40.20.0/27";style="rounded";labelloc=b;fontsize=12;color="#81a8b9";FIN1 [label="FIN-01\nDHCP"];FIN2 [label="FIN-02\nDHCP"];}
+  subgraph cluster_server {label="VLAN 50 | Servers\n10.40.50.0/28";style="rounded";labelloc=b;fontsize=12;color="#80a991";APP [label="APP-01\n10.40.50.10\nHTTP(S)", fillcolor="#e1f1e7"];}
+  subgraph cluster_it {label="VLAN 30 | IT\n10.40.30.0/27";style="rounded";labelloc=b;fontsize=12;color="#81a8b9";IT1 [label="IT-01\nDHCP"];IT2 [label="IT-02\nDHCP"];}
+  subgraph cluster_guest {label="VLAN 40 | Guest\n10.40.40.0/26";style="rounded";labelloc=b;fontsize=12;color="#d1aa76";G1 [label="GUEST-01\nDHCP",fillcolor="#f9eddf"];G2 [label="GUEST-02\nDHCP",fillcolor="#f9eddf"];}
+  SW1 -> HR1 [label="Fa0/1"];SW1 -> HR2 [label="Fa0/2"];
+  SW1 -> FIN1 [label="Fa0/3"];SW1 -> FIN2 [label="Fa0/4"];
+  SW1 -> APP [label="Fa0/5"];
+  SW2 -> IT1 [label="Fa0/1"];SW2 -> IT2 [label="Fa0/2"];
+  SW2 -> G1 [label="Fa0/3"];SW2 -> G2 [label="Fa0/4"];
+  footer [shape=note label="Management VLAN 99: 10.40.99.0/28 | Native/parking VLAN 999 (no IP)\nTrunks carry VLANs 10, 20, 30, 40, 50, 99, 999.",fillcolor="#f4f6f8"];
+  {rank=max;footer;}
+  APP -> footer [style=invis];
+}

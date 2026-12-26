@@ -1,0 +1,218 @@
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+!
+vlan 10
+ name HR
+ exit
+!
+vlan 20
+ name FINANCE
+ exit
+!
+vlan 30
+ name IT
+ exit
+!
+vlan 40
+ name GUEST
+ exit
+!
+vlan 50
+ name SERVERS
+ exit
+!
+vlan 99
+ name MANAGEMENT
+ exit
+!
+vlan 999
+ name PARKING
+ exit
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ no shutdown
+ exit
+!
+interface FastEthernet0/1
+ description IT-01
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+ exit
+!
+interface FastEthernet0/2
+ description IT-02
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+ exit
+!
+interface FastEthernet0/3
+ description GUEST-01
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+ exit
+!
+interface FastEthernet0/4
+ description GUEST-02
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+ exit
+!
+interface FastEthernet0/5
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/6
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/7
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/8
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/9
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/10
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/11
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/12
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/13
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/14
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/15
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/16
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/17
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/18
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/19
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/20
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/21
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/22
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/23
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface FastEthernet0/24
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+!
+interface Vlan1
+ no ip address
+ shutdown
+ exit
+!
+interface Vlan99
+ ip address 10.40.99.3 255.255.255.240
+ no shutdown
+ exit
+ip default-gateway 10.40.99.1
+!
+line vty 0 15
+ transport input none
+ exit
+end
+write memory

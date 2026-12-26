@@ -1,0 +1,12 @@
+device,interface,peer,peer_interface,mode,vlan
+R1,GigabitEthernet0/0,SW1,GigabitEthernet0/1,trunk,all listed
+SW1,GigabitEthernet0/2,SW2,GigabitEthernet0/1,trunk,all listed
+SW1,FastEthernet0/1,HR-01,FastEthernet0,access,10
+SW1,FastEthernet0/2,HR-02,FastEthernet0,access,10
+SW1,FastEthernet0/3,FIN-01,FastEthernet0,access,20
+SW1,FastEthernet0/4,FIN-02,FastEthernet0,access,20
+SW1,FastEthernet0/5,APP-01,FastEthernet0,access,50
+SW2,FastEthernet0/1,IT-01,FastEthernet0,access,30
+SW2,FastEthernet0/2,IT-02,FastEthernet0,access,30
+SW2,FastEthernet0/3,GUEST-01,FastEthernet0,access,40
+SW2,FastEthernet0/4,GUEST-02,FastEthernet0,access,40
